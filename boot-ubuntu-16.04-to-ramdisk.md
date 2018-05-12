@@ -6,8 +6,6 @@ I assumpte that the squashfs can be treated like '/dev/sda1', in normal hard dis
 
 Step 1: make the squashfs a fake device like '/dev/sda1', first unzip the initrd.gz to directory 'initrd-root', and then move the squashfs into '/initrd-root/ramdev/sqram'.
 
-Step 2: remake initrd.gz from inited-root.
+Step 2: remake initrd.gz from 'initrd-root'.
 
-Step 3: when booting from kernel + initrd, pass 'root=/ramdev/sqram' from the boot arguments.
-
-It took effect on my boot device.
+Step 3: when booting from kernel and initrd.gz, pass the 'root=/ramdev/sqram' option to boot arguments.
