@@ -16,7 +16,7 @@ Sometimes I want to simulate the netboot with qemu, using localhost as DHCP&TFTP
     # vim '/etc/default/isc-dhcp-server', using 'tap0' for service ethernet
     INTERFACES=tap0
 
-    # configure the subnet for dhcp server, here is an example
+    # configure the subnet for dhcp server in file "/etc/dhcp/dhcpd.conf", here is an example
     subnet 192.168.1.0 net mask 255.255.255.0 {
     range 192.168.1.2 192.168.1.254;
     option routers 192.168.1.2;
