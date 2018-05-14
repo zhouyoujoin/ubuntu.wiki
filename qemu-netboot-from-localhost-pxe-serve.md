@@ -35,14 +35,14 @@ Sometimes I want to simulate the netboot with qemu, using localhost as DHCP&TFTP
     # install tftp server if neccessary.
     sudo apt-get install tftpd-hpa
     sudo apt-get install tftp-hpa
-    sudo apt-get install initutils-inetd
+    sudo apt-get install inetutils-inetd
 
     # modify "/etc/default/tftpd-hpa", 
     RUN_DAEMON="yes"
     OPTION="-l -s /var/lib/tftpboot"
     
     # modify "/etc/inetd.conf"
-    tftp dram ump wait root /usr/sbin/in.tftpd /usr/sbin/in.tftpd -s /var/lib/tftpboot
+    tftp dgram udp wait root /usr/sbin/in.tftpd /usr/sbin/in.tftpd -s /var/lib/tftpboot
 
     # start tftp service
     sudo /etc/init.d/tftpd restart
