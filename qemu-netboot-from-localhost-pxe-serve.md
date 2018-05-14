@@ -54,4 +54,6 @@ Sometimes I want to simulate the netboot with qemu, using localhost as DHCP&TFTP
 
     # booting qemu from tap0, the '-vnc x.x.x.x:0' is the localhost's ip for vnc connect, it's optional 
     qemu-system-x86_64 -m 1024 -boot n -net nic,vlan=1 -net tap,vlan=1,ifname=tap0,script=/bin/true -vnic x.x.x.x:0
+   
+    Remark: we can using command 'sudo apt-get install qemu qemu-kvm libvirt-bin' to install qemu.
  
