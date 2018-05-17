@@ -9,3 +9,24 @@ Step 1: make the squashfs a fake device like '/dev/sda1', first unzip the initrd
 Step 2: remake initrd.gz from 'initrd-root'.
 
 Step 3: when booting from kernel and initrd.gz, pass the 'root=/ramdev/sqram' option to boot arguments.
+
+# The squash file system is read only, since I want my '/' be writable, I use the disk image to substitute it.
+
+    #Step1 - Prepare the disk image about 512MB for example
+    dd if=/dev/zero of=./rootfs bs=1024 count=524288
+
+    #Step2 - Attach disk images to loop device, and format it with ext4 file system
+    sudo losetup /dev/loop0 ./rootfs
+    sudo mkfs -t ext4 -m 1 -v /dev/loop0
+
+    #Step3 - Copy all squashfs files to disk image
+    sudo unsquashfs filesystem.squashfs
+    mkdir mnttmp
+    sudo mount /dev/loop0 mnttmp
+    sudo rsync -av squashfs-root/ mnttmp/
+
+    #Step4 - Cleanup
+    sudo umount mnttmp
+    rm -rf mnttmp
+    sudo rm -rf squashfs-root
+    
