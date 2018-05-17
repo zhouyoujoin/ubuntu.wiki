@@ -28,5 +28,6 @@ Step 3: when booting from kernel and initrd.gz, pass the 'root=/ramdev/sqram' op
     #Step4 - Cleanup
     sudo umount mnttmp
     rm -rf mnttmp
+    sudo losetup -d /dev/loop0
     sudo rm -rf squashfs-root
     
