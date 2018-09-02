@@ -18,7 +18,7 @@
     mkdir -p $iso_mount_point
     sudo mount -o loop $iso_path/ubuntu-16.04.3-server-arm64.iso $iso_mount_point
 
-#4. Fetch the orignal squash filesystem from install iso file
+#4. Fetch the orignal squash filesystem from the iso file
 
     mkdir -p $ws_path
     cd $ws_path
