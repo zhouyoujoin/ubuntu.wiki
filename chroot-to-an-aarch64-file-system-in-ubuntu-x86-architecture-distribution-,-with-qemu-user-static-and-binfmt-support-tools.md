@@ -30,5 +30,6 @@
 
     cp /usr/bin/qemu-aarch64-static $ws_path/squashfs-root/usr/bin
     sudo chroot $ws_path/squashfs-root /bin/bash
+
     !Ahah, successfully chroot to an aarch64 filesytem on x86 architecture.
     
